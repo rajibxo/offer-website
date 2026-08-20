@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/backend"
+
+if [ ! -x ".venv/bin/python3" ]; then
+  python3 -m venv .venv
+fi
+
+".venv/bin/python3" -m pip install -r requirements.txt
+".venv/bin/python3" manage.py migrate
+".venv/bin/python3" manage.py runserver 8000

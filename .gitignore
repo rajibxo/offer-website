@@ -1,0 +1,14 @@
+backend/.venv/
+backend/db.sqlite3
+backend/staticfiles/
+frontend/dist/
+frontend/node_modules/
+logs/
+.env
+backups/
+certbot/conf/
+certbot/www/*
+!certbot/www/.gitkeep
+**/__pycache__/
+*.py[cod]
+.DS_Store

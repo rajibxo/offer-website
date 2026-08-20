@@ -1,0 +1,81 @@
+:root {
+  --offerki-navy: #0b2f70;
+  --offerki-orange: #ff8a00;
+  --offerki-coral: #f43f5e;
+  --offerki-teal: #079785;
+}
+
+#header {
+  background: var(--offerki-navy);
+}
+
+#branding h1,
+#branding h1 a:link,
+#branding h1 a:visited {
+  color: white;
+  font-weight: 700;
+}
+
+.offerki-overview {
+  margin-bottom: 24px;
+}
+
+.offerki-overview-heading {
+  display: flex;
+  gap: 16px;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.offerki-overview-heading p {
+  margin: 0 0 4px;
+  color: var(--offerki-orange);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.offerki-overview-heading h1 {
+  margin: 0;
+  color: #13213c;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.offerki-overview-heading a {
+  border-radius: 6px;
+  padding: 9px 13px;
+  background: var(--offerki-orange);
+  color: white;
+  font-weight: 700;
+}
+
+.offerki-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.offerki-metric {
+  display: block;
+  border: 1px solid #e3e8f1;
+  border-top: 4px solid var(--offerki-orange);
+  border-radius: 8px;
+  padding: 15px;
+  background: white;
+  color: #13213c !important;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(24, 39, 75, 0.07);
+}
+
+.offerki-metric-navy { border-top-color: var(--offerki-navy); }
+.offerki-metric-teal { border-top-color: var(--offerki-teal); }
+.offerki-metric-coral { border-top-color: var(--offerki-coral); }
+.offerki-metric span, .offerki-metric small { display: block; color: #667085; }
+.offerki-metric strong { display: block; margin: 5px 0; font-size: 30px; line-height: 1; }
+
+@media (max-width: 767px) {
+  .offerki-overview-heading { align-items: start; flex-direction: column; }
+  .offerki-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
