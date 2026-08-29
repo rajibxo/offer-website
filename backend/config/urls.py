@@ -20,4 +20,10 @@ urlpatterns = [
     path("api/sellers/<int:seller_id>/offers/<int:offer_id>/", views.seller_offer_update, name="seller_offer_update"),
     path("api/sellers/<int:seller_id>/offers/<int:offer_id>/delete/", views.seller_offer_delete, name="seller_offer_delete"),
     path("api/sellers/<int:seller_id>/offers/upload-csv/", views.seller_csv_upload, name="seller_csv_upload"),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+]
+
+from django.views.static import serve
+
+urlpatterns += [
+    path("media/<path:path>", serve, {"document_root": settings.MEDIA_ROOT}),
+]
