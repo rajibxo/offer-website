@@ -4,14 +4,14 @@ A Vue.js frontend and Django backend for a location-aware offers marketplace.
 
 ## Docker and VPS deployment
 
-The project now includes a production Docker environment with Vue, Django/Gunicorn, Nginx, and PostgreSQL. See [`DEPLOYMENT.md`](DEPLOYMENT.md) for Mac testing, SQLite migration, Ubuntu 24.04 deployment, HTTPS, backups, restores, maintenance, and troubleshooting.
+The project includes a production Docker environment with Vue, Django/Gunicorn, PostgreSQL, and Traefik routing. Local Docker runs add the included Nginx gateway overlay. See [`DEPLOYMENT.md`](DEPLOYMENT.md) for Mac testing, SQLite migration, Ubuntu deployment, HTTPS, backups, restores, maintenance, and troubleshooting.
 
 Quick local Docker test:
 
 ```bash
 cp .env.example .env
-docker compose build
-docker compose up
+docker compose -f docker-compose.yml -f docker-compose.local.yml build
+docker compose -f docker-compose.yml -f docker-compose.local.yml up
 ```
 
 Then open `http://localhost/`. The original SQLite-based development workflow documented below remains available.

@@ -6,6 +6,11 @@ frontend/node_modules/
 logs/
 .env
 backups/
+/backup*.json
+/offers_backup.json
+/offers_raw.txt
+/local_offerki.sql
+/backend/backup.json
 certbot/conf/
 certbot/www/*
 !certbot/www/.gitkeep

@@ -19,7 +19,7 @@ Browser
 
 The frontend keeps application state in `App.vue` and uses `frontend/src/services/api.js` for all backend requests. Django provides homepage data, filtering, product comparison, seller registration/login, seller store controls, CSV uploads, and Django admin. Seller access uses the existing `X-Seller-Token` mechanism; Django admin uses Django sessions.
 
-The folder does not contain a `.git` directory, so Git commit history is unavailable. The available history is represented by Django migrations and file/runtime records:
+The repository contains Git history beginning with the initial OfferKi upload and the later production-routing update. Earlier application history is also represented by Django migrations and file/runtime records:
 
 - `0001_initial` (June 29, 2026): marketplace categories, sellers, products, offers, reviews, and advertisements.
 - `0002` (June 29, 2026): advertisement ordering.
@@ -27,12 +27,12 @@ The folder does not contain a `.git` directory, so Git commit history is unavail
 - June 30 changes: seller login/registration, product management, CSV upload, Vue seller dashboard, and production frontend build.
 - August 9 changes: Mac startup/background scripts and updated local documentation.
 
-## Production architecture
+## Runtime architecture
 
 ```text
 Internet
   |
-  +-- Nginx :80/:443
+  +-- Traefik :443 (production) or Nginx :80/:443 (local overlay)
         |-- /             -> Vue production container
         |-- /api/         -> Django + Gunicorn
         |-- /admin/       -> Django + Gunicorn
@@ -46,7 +46,8 @@ Compose services:
 
 - `frontend`: builds Vue with `pnpm build` and serves `dist/` through an internal Nginx server.
 - `backend`: runs Django with Gunicorn, applies migrations, and collects static files during startup.
-- `nginx`: public reverse proxy, static/media server, gzip, security headers, and HTTPS termination.
+- Production routing is supplied by the host's external Traefik service through the labels in `docker-compose.yml`.
+- Local routing is supplied by `docker-compose.local.yml`, which adds Nginx without changing the production services.
 - `postgres`: PostgreSQL 16 with a named persistent data volume.
 
 Every service uses `restart: always`.
@@ -112,7 +113,7 @@ VITE_GOOGLE_MAPS_API_KEY=your-restricted-browser-key
 Rebuild the frontend after changing this value because Vite embeds it at build time:
 
 ```bash
-docker compose up -d --build frontend nginx
+docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build frontend nginx
 ```
 
 If the key is blank, unavailable, or location permission is denied, the site falls back to the nearest marketplace city. Google documents client-side reverse geocoding at <https://developers.google.com/maps/documentation/javascript/examples/geocoding-reverse>.
@@ -126,11 +127,11 @@ python3 -c 'import secrets; print(secrets.token_urlsafe(64))'
 ### Build and start
 
 ```bash
-docker compose build
-docker compose up
+docker compose -f docker-compose.yml -f docker-compose.local.yml build
+docker compose -f docker-compose.yml -f docker-compose.local.yml up
 ```
 
-Use `docker compose up -d` to run in the background.
+Add `-d` to the final command to run in the background. Always include both Compose files for local Docker runs; the base file alone expects an external Traefik gateway.
 
 URLs with the default ports:
 
@@ -146,22 +147,22 @@ If port 80 is already in use, set `HTTP_PORT=8080` in `.env`. Then use `http://l
 
 ```bash
 # Follow all logs
-docker compose logs -f
+docker compose -f docker-compose.yml -f docker-compose.local.yml logs -f
 
 # Follow one service
-docker compose logs -f backend
+docker compose -f docker-compose.yml -f docker-compose.local.yml logs -f backend
 
 # Show container status
-docker compose ps
+docker compose -f docker-compose.yml -f docker-compose.local.yml ps
 
 # Stop and remove containers without deleting persistent data
-docker compose down
+docker compose -f docker-compose.yml -f docker-compose.local.yml down
 
 # Restart all services
-docker compose restart
+docker compose -f docker-compose.yml -f docker-compose.local.yml restart
 
 # Start again
-docker compose up -d
+docker compose -f docker-compose.yml -f docker-compose.local.yml up -d
 ```
 
 Do not run `docker compose down -v` unless you intentionally want to delete the PostgreSQL and static named volumes.
